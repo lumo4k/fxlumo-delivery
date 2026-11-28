@@ -1,0 +1,17 @@
+# Adaptado do ZIP docker-compose-json-server-main enviado pelo usuário.
+services:
+  json-server:
+    image: easypi/json-server
+    container_name: fxlumo-json-server
+    init: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data
+    command:
+      - /data/db.json
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "3000"
+    restart: unless-stopped

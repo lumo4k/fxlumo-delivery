@@ -1,0 +1,26 @@
+# Plano e auditoria — FXLumo Delivery
+
+Auditoria em 27/11/2026. Pacote recebido sem `.git` e sem ZIP: integridade do arquivo ZIP não verificável. Histórico começa com importação explícita do material existente. PDF e 12 imagens SSO preservados; infraestrutura não alterada.
+
+## Estado inicial
+
+Existem vitrine, modal nativo, busca normalizada, filtros combinados, CRUD, formulário, métricas e Docker. DOM utiliza textContent. Validador inicial passou (10 produtos e sintaxe). Isso não comprova execução no navegador/API.
+
+Problemas: configuração local sobrepõe produção; categoria e URL validadas parcialmente; campos numéricos vazios aceitos como zero; estoque usa saldo antigo; ausência de bloqueio global de gravações; inativos confundidos com esgotados; tema amarelo em vez de azul; foco e movimento reduzido incompletos. Docker usa porta fixa. Imagens Unsplash provisórias. Nenhuma URL pública fornecida.
+
+## Acompanhamento
+
+| Etapas | Status | Commit | Verificação / critério |
+|---|---|---|---|
+| 01 Auditoria/importação | CONCLUÍDO | consultar histórico: chore: registra pacote recebido e auditoria inicial | node scripts/verificar-projeto.js passou |
+| 02–05 Design/layout/responsividade | EM ANDAMENTO | — | preservar layout; azul, foco, movimento reduzido; testar 375/768/1366/1920 |
+| 06–12 Cliente HTTP e catálogo | EM ANDAMENTO | — | corrigir configuração; testes de busca/status/erros e GET real |
+| 13–21 Admin e estoque | EM ANDAMENTO | — | validação compartilhada, saldo recente e bloqueio de gravação; CRUD real |
+| 22 Imagens | BLOQUEADO | — | URLs provisórias; falta acervo Cloudinary do usuário |
+| 23–24 Docker/Render | EM ANDAMENTO | — | testar imagem do professor, CRUD e CORS; configurar PORT |
+| 25 Integração pública | BLOQUEADO | — | sem serviço Render e URL real |
+| 26 Pages | BLOQUEADO | — | arquivos presentes; falta repositório remoto e publicação autorizada |
+| 27–28 Erros/testes | EM ANDAMENTO | — | automatizar testes relevantes; separar navegador e produção |
+| 29–30 Documentação/entrega | EM ANDAMENTO | — | matriz T01–T22 com evidências e pendências |
+
+Não há transações atômicas no json-server. Render efêmero não garante persistência após reinício. Admin e API são demonstrações sem autenticação.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FXLumo Delivery: catálogo de hambúrgueres e acompanhamento de estoque.">
+  <title>Cardápio | FXLumo Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content"><a class="brand" href="index.html" aria-label="FXLumo Delivery, página inicial"><span class="brand-icon">F<span class="dot">.</span></span><span>FXLumo <em>Delivery</em></span></a>
+    <nav aria-label="Navegação principal"><a class="nav-link selected" href="index.html">Cardápio</a><a class="nav-link" href="admin.html">Estoque / Admin</a><button type="button" class="icon-button" data-open-api title="Configurar API" aria-label="Configurar API">⚙</button></nav></div>
+  </header>
+  <main>
+    <section class="hero"><div class="shell hero-grid"><div><span class="eyebrow"><span class="eyebrow-line"></span> BURGERS FEITOS COM ATITUDE</span><h1>O sabor que<br><span>fala por si.</span></h1><p>Do clássico ao exagerado. Escolha seu favorito, confira a disponibilidade e venha com fome.</p><a class="button primary" href="#cardapio">Explorar o cardápio <span aria-hidden="true">↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="hero-ring"></div><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=850&amp;q=85" alt="" loading="eager"><div class="hero-sticker">100%<small>SABOR</small></div></div></div></section>
+    <section class="shell products-section" id="cardapio"><div class="section-heading"><div><span class="eyebrow">NOSSA SELEÇÃO</span><h2>Cardápio <span>da casa</span></h2></div><p>Produtos e disponibilidade atualizados pela API.</p></div>
+    <div class="toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar por nome ou ingrediente..." autocomplete="off" aria-label="Buscar produtos"></label><select id="category" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select><span class="result-count" id="count" aria-live="polite"></span></div>
+    <div id="feedback" class="notice" role="status" aria-live="polite">Carregando o cardápio...</div><div id="grid" class="product-grid"></div></section>
+  </main>
+  <footer><div class="shell footer"><span>© 2026 FXLumo Delivery · Projeto Integrado FATEC</span><span>HTML · CSS · JavaScript · json-server</span></div></footer>
+  <dialog id="product-dialog" class="modal"><button type="button" class="modal-close" data-close-product aria-label="Fechar detalhes">×</button><div class="product-dialog-content"><img id="detail-image" alt="Foto do produto"><div class="detail-copy"><span class="eyebrow" id="detail-category"></span><h2 id="detail-name"></h2><p id="detail-description"></p><div class="detail-meta"><strong id="detail-price"></strong><span id="detail-stock"></span></div><button class="button secondary" type="button" data-close-product>Voltar ao cardápio</button></div></div></dialog>
+  <dialog id="api-dialog" class="api-dialog"><form method="dialog" id="api-form"><h2>Conexão com a API</h2><p>Use <code>http://localhost:3000</code> no seu computador ou cole a URL HTTPS do Render.</p><label class="form-label" for="api-url">URL base da API</label><input type="url" id="api-url" required placeholder="https://seu-servico.onrender.com"><div class="dialog-actions"><button type="button" class="button secondary" data-close-api>Cancelar</button><button type="submit" class="button primary">Salvar e recarregar</button></div></form></dialog>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/catalogo.js"></script>
+</body></html>
