@@ -36,3 +36,7 @@ Regras/API: `221bfde`. Identidade azul/grafite, foco global, tabela navegável p
 ## Recuperação de falhas
 
 Visual: `9afb573`. A recarga administrativa agora retorna resultado; confirmação de gravação não esconde uma falha ao recarregar a lista. Nova execução completa de `testar-navegador.js` passou. Etapa 27 TESTADO localmente.
+
+## Preparação de publicação
+
+Feedback: `8160520`. Dockerfile agora respeita PORT (padrão 3000), mantém easypi/json-server e escuta 0.0.0.0. Build e CRUD/CORS reais passaram em PORT=3200; evidência api-local.json registra esse ambiente. `docker compose config --quiet` passou; Compose original preservado. config.js só usa localhost automaticamente em localhost/127.0.0.1. Em IIS/Pages é necessário configurar a API. Etapas 23–24 TESTADO localmente; deploy público BLOQUEADO. Etapa 26 IMPLEMENTADO: assets relativos e .nojekyll presentes, sem publicação.
