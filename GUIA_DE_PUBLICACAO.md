@@ -154,3 +154,12 @@ O projeto inicia com fotos demonstrativas publicas do Unsplash para evitar cards
 ### LIMITES IMPORTANTES
 
 A API demonstrativa nao tem login/autorizacao, logo qualquer pessoa com a URL pode fazer alteracoes: nao a use com dados reais. O `json-server` sobre arquivo no Render gratuito nao garante persistencia apos redeploy/reinicio; demonstrar atualizacoes durante uma execucao nao equivale a ter um banco de dados persistente. Nao e um controle de estoque seguro para multiplos usuarios simultaneos.
+
+
+## Ajustes ap?s a auditoria
+
+A configura??o entregue agora usa localhost automaticamente apenas ao abrir o site em localhost/127.0.0.1; Pages e IIS precisam de URL configurada. Uma URL HTTPS fixa em config.js tem prioridade sobre a engrenagem/localStorage para evitar configura??o local antiga em produ??o. O script configurar-api-render.ps1 permanece dispon?vel.
+
+O Dockerfile respeita a vari?vel PORT, com padr?o 3000, e foi constru?do e testado localmente em 3200. Compose teve configura??o validada, sem modificar seus volumes. Isso n?o prova deploy no Render. Guarde os logs reais de build/start e teste /produtos, POST, PUT e DELETE ap?s publicar. Execute OPTIONS com Origin igual ao Pages e Access-Control-Request-Method PUT antes de declarar CORS de produ??o conclu?do.
+
+N?o execute novamente git init/importa??o neste checkout: j? h? hist?rico incremental real em main. Configure o remote correto e fa?a push somente com autoriza??o. Veja ENTREGA.md para pend?ncias. Imagens provis?rias t?m falhas observadas; substituir por URLs pr?prias e testar todas antes da entrega.

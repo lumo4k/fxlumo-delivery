@@ -44,3 +44,41 @@ Feedback: `8160520`. Dockerfile agora respeita PORT (padrão 3000), mantém easy
 ## Complemento de integração
 
 Deploy local: `0633290`. Teste adicional passou: produto desativado some da vitrine e permanece no admin com status Inativo. Erro de rede coberto no cliente HTTP; timeout por AbortError simulado. Nova execução: 6 testes Node e 22 verificações Chromium passaram. Comparação Git confirmou SSO e db.json originais sem alterações. Os screenshots são automatizados; não foram executados testes manuais por uma pessoa nem auditoria completa de acessibilidade.
+
+
+## Estado final local (prevalece sobre o quadro inicial hist?rico)
+
+| Etapa | Status | Commit | Teste / observa??o |
+|---|---|---|---|
+| 01 Auditoria | CONCLU?DO | ed54eeb | Validador e importa??o expl?cita |
+| 02 Design system | TESTADO | 9afb573 | Screenshots Chromium |
+| 03 Layout cat?logo | TESTADO | 9afb573 | 4 larguras |
+| 04 Layout admin | TESTADO | 9afb573 | 4 larguras |
+| 05 Responsividade | TESTADO | 9afb573 | 8 medi??es sem overflow |
+| 06 Cliente HTTP | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 07 GET | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 08 Renderiza??o | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 09 Detalhes | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 10 Busca | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 11 Filtros | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 12 Disponibilidade | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 13 Listagem admin | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 14 POST | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 15 PUT | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 16 DELETE | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 17 Valida??es | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 18 Entrada | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 19 Baixa | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 20 Indicadores | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 21 Sincroniza??o | TESTADO | 221bfde / ae7e086 | Node e/ou Chromium/API local; ver matriz e limites |
+| 22 Imagens | BLOQUEADO | ? | Fotos provis?rias falham; falta acervo pr?prio |
+| 23 Docker local | TESTADO | 0633290 | Container CRUD; Compose config, n?o ciclo completo Compose |
+| 24 Render prepara??o | TESTADO | 0633290 | Dockerfile PORT=3200; servi?o p?blico pendente |
+| 25 Integra??o p?blica | BLOQUEADO | ? | Falta URL Render |
+| 26 Pages | IMPLEMENTADO | 0633290 | Assets preparados; publica??o bloqueada |
+| 27 Erros | TESTADO | 8160520 | Navegador e simula??es Node |
+| 28 Testes | TESTADO | ae7e086 | 6 Node e 22 verifica??es Chromium |
+| 29 Documenta??o | CONCLU?DO | commit docs final, ver git log | README/guia/contrato/limites atualizados |
+| 30 Entrega | IMPLEMENTADO | commit docs final, ver git log | Checklist e matriz criados; evid?ncia p?blica pendente |
+
+N?o se grava o hash do pr?prio commit dentro dele; os identificadores do incremento documental final s?o resolvidos por git log. Nenhum commit foi criado apenas para preencher hashes.

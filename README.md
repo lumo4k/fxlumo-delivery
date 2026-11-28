@@ -99,3 +99,38 @@ Faça commits reais e incrementais: por exemplo `chore: estrutura inicial`, `fea
 - **SSO:** anexe o PDF em `sso/` à Issue da disciplina, junto com evidências faltantes.
 - **PSI:** coloque URL do repositório + URL do GitHub Pages na Issue.
 - **API:** inclua também URL pública do Render `/produtos` para comprovar integração.
+
+
+## Auditoria e valida??o desta execu??o
+
+Consulte [PLANO_DESENVOLVIMENTO.md](PLANO_DESENVOLVIMENTO.md), [TESTES_REALIZADOS.md](TESTES_REALIZADOS.md), [CHECKLIST_PSI.md](CHECKLIST_PSI.md) e [ENTREGA.md](ENTREGA.md). API e navegador foram testados localmente; publica??o e imagens definitivas est?o pendentes.
+
+### Arquitetura e contrato
+
+- config.js: URL de ambiente; usa localhost automaticamente somente em localhost/127.0.0.1. Preencher HTTPS real para Pages/IIS. Quando h? HTTPS no arquivo, ele prevalece sobre localStorage; a engrenagem serve para configura??o local quando n?o h? URL HTTPS fixa.
+- api.js: Fetch, timeout de 25s, erros HTTP/JSON e m?todos REST.
+- domain.js: valida??o, disponibilidade, busca/filtros e c?lculo de saldo compartilhados, sem depend?ncia de DOM.
+- ui.js: moeda, mensagens e di?logo de configura??o.
+- catalogo.js: GET, cards e detalhes; admin.js: formul?rio, m?tricas e grava??es.
+
+Produto: id (n?mero ou string opaca), nome, descricao, categoria, preco, estoque, estoqueMinimo, imagem HTTPS e ativo booleano. Categorias: Hamb?rgueres, Combos, Acompanhamentos e Bebidas. Pre?o positivo; estoques inteiros n?o negativos. Zero ? esgotado, 1 at? m?nimo ? estoque baixo, acima ? dispon?vel. Inativo fica oculto na vitrine e identificado no admin. M?trica total inclui inativos, indicadores de disponibilidade consideram ativos.
+
+| Endpoint | Opera??o |
+|---|---|
+| GET /produtos | listar |
+| GET /produtos/:id | consultar saldo atual |
+| POST /produtos | criar sem enviar ID; servidor gera |
+| PUT /produtos/:id | substituir produto completo |
+| DELETE /produtos/:id | excluir |
+
+Na imagem testada IDs novos foram strings; o cliente n?o converte IDs para n?mero. Um GET antes do PUT reduz uso de saldo antigo, mas n?o evita disputas entre usu?rios. Valida??o ? do front-end; a API aberta aceita escrita direta e n?o imp?e estas regras.
+
+### Comandos de qualidade
+
+`node scripts/verificar-projeto.js` verifica sintaxe, contrato do db.json e links locais. `node --test scripts/testar-unidades.js` executa 6 testes. Scripts testar-api.js e testar-navegador.js e ambientes est?o explicados em TESTES_REALIZADOS.md. O site n?o precisa de npm; Playwright ? opcional para QA.
+
+### Docker e publica??o
+
+O Dockerfile respeita PORT, padr?o 3000. Build e CRUD/CORS foram testados localmente com PORT=3200. No Render: root api, runtime Docker, Dockerfile, PORT=3000; consultar logs e /produtos. Somente ap?s responder publicamente, preencher config.js, publicar GitHub Pages main /docs e repetir os testes com a origem real. Sem autentica??o real, acervo Cloudinary pr?prio ou URLs p?blicas nesta entrega local.
+
+Refer?ncia do professor consultada: https://github.com/fernandoleonid/container-json-server (redireciona ao reposit?rio docker-compose-json-server). A imagem easypi/json-server foi mantida. Filesystem ef?mero exige demonstra??o na mesma execu??o; armazenamento dur?vel pode exigir disco persistente compat?vel ou outra solu??o autorizada pelo professor, sem contrata??o autom?tica.
