@@ -1,14 +1,115 @@
 {
   "produtos": [
-    {"id":1,"nome":"Classic Smash","descricao":"Dois smash burgers, queijo cheddar, picles e molho especial no pão brioche.","categoria":"Hambúrgueres","preco":29.9,"estoque":18,"estoqueMinimo":5,"imagem":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":2,"nome":"Bacon Supreme","descricao":"Hambúrguer artesanal, bacon crocante, cheddar cremoso e cebola caramelizada.","categoria":"Hambúrgueres","preco":36.9,"estoque":4,"estoqueMinimo":5,"imagem":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":3,"nome":"Double Cheese","descricao":"Dois hambúrgueres suculentos com queijo duplo e molho da casa.","categoria":"Hambúrgueres","preco":34.9,"estoque":10,"estoqueMinimo":5,"imagem":"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":4,"nome":"Big BBQ","descricao":"Carne grelhada, barbecue, queijo e cebola crispy no pão macio.","categoria":"Hambúrgueres","preco":39.9,"estoque":7,"estoqueMinimo":5,"imagem":"https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":5,"nome":"Combo Smash","descricao":"Classic Smash com batata individual e refrigerante gelado.","categoria":"Combos","preco":44.9,"estoque":8,"estoqueMinimo":3,"imagem":"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":6,"nome":"Combo Duplo","descricao":"Double Cheese, porção de fritas e bebida de 350 ml.","categoria":"Combos","preco":54.9,"estoque":3,"estoqueMinimo":4,"imagem":"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":7,"nome":"Batata Rústica","descricao":"Batatas crocantes com ervas e molho especial à parte.","categoria":"Acompanhamentos","preco":18.9,"estoque":14,"estoqueMinimo":5,"imagem":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":8,"nome":"Onion Rings","descricao":"Anéis de cebola empanados e crocantes acompanhados de molho.","categoria":"Acompanhamentos","preco":19.9,"estoque":0,"estoqueMinimo":4,"imagem":"https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":9,"nome":"Refrigerante Cola","descricao":"Lata de 350 ml servida bem gelada.","categoria":"Bebidas","preco":7.9,"estoque":26,"estoqueMinimo":8,"imagem":"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85","ativo":true},
-    {"id":10,"nome":"Milk-shake Chocolate","descricao":"Milk-shake cremoso de chocolate com cobertura.","categoria":"Bebidas","preco":22.9,"estoque":6,"estoqueMinimo":3,"imagem":"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85","ativo":true}
-  ]
+    {
+      "id": "1",
+      "nome": "Classic Smash",
+      "descricao": "Dois smash burgers, queijo cheddar, picles e molho especial no pão brioche.",
+      "categoria": "Hambúrgueres",
+      "preco": 29.9,
+      "estoque": 18,
+      "estoqueMinimo": 5,
+      "imagem": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "2",
+      "nome": "Bacon Supreme",
+      "descricao": "Hambúrguer artesanal, bacon crocante, cheddar cremoso e cebola caramelizada.",
+      "categoria": "Hambúrgueres",
+      "preco": 36.9,
+      "estoque": 4,
+      "estoqueMinimo": 5,
+      "imagem": "https://images.unsplash.com/photo-1610440042657-612c34d95e9f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "ativo": true
+    },
+    {
+      "id": "3",
+      "nome": "Double Cheese",
+      "descricao": "Dois hambúrgueres suculentos com queijo duplo e molho da casa.",
+      "categoria": "Hambúrgueres",
+      "preco": 34.9,
+      "estoque": 10,
+      "estoqueMinimo": 5,
+      "imagem": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "4",
+      "nome": "Big BBQ 2.0",
+      "descricao": "Carne grelhada, barbecue, queijo e cebola crispy no pão macio.",
+      "categoria": "Hambúrgueres",
+      "preco": 39.9,
+      "estoque": 7,
+      "estoqueMinimo": 5,
+      "imagem": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "5",
+      "nome": "Combo Smash",
+      "descricao": "Classic Smash com batata individual e refrigerante gelado.",
+      "categoria": "Combos",
+      "preco": 44.9,
+      "estoque": 8,
+      "estoqueMinimo": 3,
+      "imagem": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "6",
+      "nome": "Combo Duplo",
+      "descricao": "Double Cheese, porção de fritas e bebida de 350 ml.",
+      "categoria": "Combos",
+      "preco": 54.9,
+      "estoque": 3,
+      "estoqueMinimo": 4,
+      "imagem": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "7",
+      "nome": "Batata Rústica",
+      "descricao": "Batatas crocantes com ervas e molho especial à parte.",
+      "categoria": "Acompanhamentos",
+      "preco": 18.9,
+      "estoque": 14,
+      "estoqueMinimo": 5,
+      "imagem": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "8",
+      "nome": "Onion Rings",
+      "descricao": "Anéis de cebola empanados e crocantes acompanhados de molho.",
+      "categoria": "Acompanhamentos",
+      "preco": 19.9,
+      "estoque": 0,
+      "estoqueMinimo": 4,
+      "imagem": "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "9",
+      "nome": "Refrigerante Cola",
+      "descricao": "Lata de 350 ml servida bem gelada.",
+      "categoria": "Bebidas",
+      "preco": 7.9,
+      "estoque": 26,
+      "estoqueMinimo": 8,
+      "imagem": "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    },
+    {
+      "id": "10",
+      "nome": "Milk-shake Chocolate",
+      "descricao": "Milk-shake cremoso de chocolate com cobertura.",
+      "categoria": "Bebidas",
+      "preco": 22.9,
+      "estoque": 6,
+      "estoqueMinimo": 3,
+      "imagem": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85",
+      "ativo": true
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
