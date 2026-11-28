@@ -24,3 +24,7 @@ Problemas: configuração local sobrepõe produção; categoria e URL validadas 
 | 29–30 Documentação/entrega | EM ANDAMENTO | — | matriz T01–T22 com evidências e pendências |
 
 Não há transações atômicas no json-server. Render efêmero não garante persistência após reinício. Admin e API são demonstrações sem autenticação.
+
+## Incremento de regras e API
+
+Importação: `ed54eeb`. Correções das etapas 06–21 e 27–28: regras compartilhadas testadas, prioridade HTTPS, JSON inválido, saldo consultado novamente e bloqueio de gravações. Seis testes Node passaram. Teste real com imagem do professor na porta 3100 passou: GET 200 (10 itens), POST 201 com ID string, PUT 200, DELETE 200 e GET 404; OPTIONS 204 com CORS. Evidência: `entrega/evidencias/api-local.json`. Isso testa a API local e funções isoladas; interação visual e refresh de página continuam pendentes. Commit deste incremento identificado pela mensagem `fix: centraliza regras e corrige integracao de estoque e API`.

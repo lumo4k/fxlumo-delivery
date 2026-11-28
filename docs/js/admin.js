@@ -6,18 +6,9 @@
   const dialog = document.getElementById('form-dialog');
   const create = (tag, className, text) => { const e = document.createElement(tag); if(className)e.className=className; if(text!==undefined)e.textContent=text; return e; };
   const btn = (label, cls, action) => { const b=create('button',`action ${cls}`,label); b.type='button'; b.addEventListener('click',action);return b; };
-  function validate(raw) {
-    const p = {
-      nome: String(raw.nome || '').trim(), categoria: String(raw.categoria || '').trim(),
-      descricao: String(raw.descricao || '').trim(), preco: Number(raw.preco),
-      estoque: Number(raw.estoque), estoqueMinimo: Number(raw.estoqueMinimo),
-      imagem: String(raw.imagem || '').trim(), ativo: Boolean(raw.ativo)
-    };
-    if (!p.nome || !p.categoria || !p.descricao || !Number.isFinite(p.preco) || p.preco <= 0) throw new Error('Preencha nome, categoria, descrição e preço válido.');
-    if (![p.estoque,p.estoqueMinimo].every(v => Number.isSafeInteger(v) && v >= 0)) throw new Error('Estoque e estoque mínimo precisam ser inteiros não negativos.');
-    if (!/^https:\/\//i.test(p.imagem)) throw new Error('A imagem precisa ter uma URL pública HTTPS.');
-    return p;
-  }
+  const validate = FXLumoDomain.validate;
+  let busy = false;
+  function lock(value) { busy = value; document.querySelectorAll("#new-product, #reload, .action, #form-save").forEach(b => b.disabled = value); }
   async function reload() {
     try {
       FXLumoUI.notice('Carregando produtos...');
@@ -30,7 +21,7 @@
     document.getElementById('metric-total').textContent = products.length;
     document.getElementById('metric-available').textContent = products.filter(p => p.ativo !== false && Number(p.estoque) > Number(p.estoqueMinimo ?? 5)).length;
     document.getElementById('metric-low').textContent = products.filter(p => p.ativo !== false && Number(p.estoque)>0 && Number(p.estoque)<=Number(p.estoqueMinimo ?? 5)).length;
-    document.getElementById('metric-empty').textContent = products.filter(p => p.ativo === false || Number(p.estoque)===0).length;
+    document.getElementById('metric-empty').textContent = products.filter(p => p.ativo !== false && Number(p.estoque)===0).length;
     tbody.replaceChildren();
     if (!products.length) { const tr=create('tr'); const td=create('td','', 'Nenhum produto cadastrado.'); td.colSpan=6; tr.appendChild(td);tbody.appendChild(tr); }
     for (const p of products) {
@@ -49,10 +40,11 @@
     if(value===null) return;
     const qty=Number(value);
     if(!Number.isSafeInteger(qty)||qty<=0) return alert('Informe um número inteiro maior que zero.');
-    const next=Number(p.estoque)+sign*qty;
-    if(next<0) return alert('Estoque insuficiente: não é possível ficar negativo.');
-    try { await DeliveryAPI.update({...p,estoque:next}); await reload();FXLumoUI.notice(`${label==='entrada'?'Entrada':'Baixa'} de ${qty} unidade(s) registrada!`,'success'); }
+    if (busy) return;
+    lock(true);
+    try { const fresh = await DeliveryAPI.get(p.id); const next = FXLumoDomain.nextStock(fresh.estoque, qty, sign); await DeliveryAPI.update({...fresh,estoque:next}); await reload();FXLumoUI.notice(`${label==='entrada'?'Entrada':'Baixa'} de ${qty} unidade(s) registrada!`,'success'); }
     catch(err){ FXLumoUI.notice(`Falha ao atualizar: ${err.message}`,'error'); }
+    finally { lock(false); }
   }
   function openForm(p=null) {
     editingID=p?p.id:null;form.reset();
@@ -63,11 +55,16 @@
   }
   async function remove(p) {
     if(!confirm(`Excluir permanentemente "${p.nome}"?`))return;
+    if (busy) return;
+    lock(true);
     try{ await DeliveryAPI.remove(p.id);await reload();FXLumoUI.notice('Produto excluído com sucesso.','success'); }
     catch(err){ FXLumoUI.notice(`Erro ao excluir: ${err.message}`,'error'); }
+    finally { lock(false); }
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (busy) return;
+    lock(true);
     try {
       const data = Object.fromEntries(new FormData(form).entries());
       const p = validate({...data,ativo:form.elements.ativo.checked});
@@ -76,7 +73,7 @@
       if(old)await DeliveryAPI.update({...old,...p});else await DeliveryAPI.create(p);
       dialog.close();await reload();FXLumoUI.notice(old?'Produto atualizado.':'Produto cadastrado.','success');
     }catch(err){alert('Não foi possível salvar: '+err.message);}
-    finally{document.getElementById('form-save').disabled = false;}
+    finally{lock(false);}
   });
   document.getElementById('new-product').addEventListener('click',()=>openForm());
   document.getElementById('reload').addEventListener('click',reload);

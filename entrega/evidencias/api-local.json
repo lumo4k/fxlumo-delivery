@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28T01:50:33.335Z",
+  "base": "http://localhost:3100",
+  "origin": "https://example.github.io",
+  "results": [
+    {
+      "test": "GET",
+      "status": 200,
+      "count": 10,
+      "cors": "*"
+    },
+    {
+      "test": "POST",
+      "status": 201,
+      "id": "zraiZw_Czak",
+      "idType": "string"
+    },
+    {
+      "test": "PUT + GET persistência na execução",
+      "estoque": 5,
+      "status": 200
+    },
+    {
+      "test": "PUT + GET persistência na execução",
+      "estoque": 2,
+      "status": 200
+    },
+    {
+      "test": "PUT + GET persistência na execução",
+      "estoque": 0,
+      "status": 200
+    },
+    {
+      "test": "CORS preflight",
+      "status": 204,
+      "allowMethods": "GET, HEAD, PUT, PATCH, POST, DELETE"
+    },
+    {
+      "test": "DELETE + GET 404",
+      "status": 200
+    }
+  ]
+}

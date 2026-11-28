@@ -20,9 +20,7 @@
     dialog.showModal();
   }
   function render() {
-    const term = search.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const current = products.filter(p => p.ativo !== false && (!category.value || p.categoria === category.value) &&
-      `${p.nome} ${p.descricao} ${p.categoria}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(term));
+    const current = FXLumoDomain.filter(products, search.value, category.value);
     document.getElementById('count').textContent = `${current.length} produto(s)`;
     grid.replaceChildren();
     if (!current.length) { FXLumoUI.notice('Nenhum produto encontrado. Tente outra busca ou categoria.'); return; }

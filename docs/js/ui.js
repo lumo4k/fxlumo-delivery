@@ -20,10 +20,6 @@
       node.textContent = message; node.className = `notice${type ? ' ' + type : ''}`; 
     }, hideNotice() { const node = document.getElementById('feedback'); if(node) node.className = 'notice hidden'; },
     money(value) { return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); },
-    stockStatus(product) {
-      if (product.ativo === false || Number(product.estoque) === 0) return { label: 'Esgotado', klass: 'out' };
-      if (Number(product.estoque) <= Number(product.estoqueMinimo ?? 5)) return { label: 'Estoque baixo', klass: 'low' };
-      return { label: 'Disponível', klass: 'ok' };
-    }
+    stockStatus: FXLumoDomain.stockStatus
   };
 })();
