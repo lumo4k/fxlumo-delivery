@@ -38,9 +38,10 @@ test('HTTPS de produção prevalece e cliente envia métodos/IDs opacos',async()
   assert.equal(calls[1].options.method,'POST'); assert.equal(calls[2].options.method,'PUT');
   assert.ok(calls[2].url.endsWith('a%2Fb')); assert.equal(calls[3].options.method,'DELETE');
 });
-test('erreurs HTTP, JSON invalide, réseau et timeout',async()=>{
+test('erros HTTP, JSON inválido, rede e timeout simulado',async()=>{
   const c=context(), api=c.window.DeliveryAPI;
   c.fetch=async()=>({ok:false,status:503}); await assert.rejects(api.list(),/503/);
   c.fetch=async()=>({ok:true,status:200,text:async()=>'<html>'}); await assert.rejects(api.list(),/JSON/);
+  vm.runInContext('fetch = async () => { throw new TypeError("offline"); };',c); await assert.rejects(api.list(),/conectar/);
   c.fetch=async()=>{const e=new Error();e.name='AbortError';throw e;}; await assert.rejects(api.list(),/demorou/);
 });

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28T01:54:47.558Z",
+  "date": "2026-11-28T01:57:52.196Z",
   "environment": "Chromium headless, frontend 5500, easypi/json-server 3100",
   "checks": [
     {
@@ -68,6 +68,14 @@
     },
     {
       "name": "T12 saldo negativo recusado",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T14 inativo oculto na vitrine",
+      "status": "PASSOU"
+    },
+    {
+      "name": "inativo visível no admin",
       "status": "PASSOU"
     },
     {

@@ -40,3 +40,7 @@ Visual: `9afb573`. A recarga administrativa agora retorna resultado; confirmaç�
 ## Preparação de publicação
 
 Feedback: `8160520`. Dockerfile agora respeita PORT (padrão 3000), mantém easypi/json-server e escuta 0.0.0.0. Build e CRUD/CORS reais passaram em PORT=3200; evidência api-local.json registra esse ambiente. `docker compose config --quiet` passou; Compose original preservado. config.js só usa localhost automaticamente em localhost/127.0.0.1. Em IIS/Pages é necessário configurar a API. Etapas 23–24 TESTADO localmente; deploy público BLOQUEADO. Etapa 26 IMPLEMENTADO: assets relativos e .nojekyll presentes, sem publicação.
+
+## Complemento de integração
+
+Deploy local: `0633290`. Teste adicional passou: produto desativado some da vitrine e permanece no admin com status Inativo. Erro de rede coberto no cliente HTTP; timeout por AbortError simulado. Nova execução: 6 testes Node e 22 verificações Chromium passaram. Comparação Git confirmou SSO e db.json originais sem alterações. Os screenshots são automatizados; não foram executados testes manuais por uma pessoa nem auditoria completa de acessibilidade.
