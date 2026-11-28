@@ -4,5 +4,5 @@
 // Para testes locais, mantenha http://localhost:3000 e rode docker compose.
 window.FXLUMO_CONFIG = {
   // Preencher com a URL HTTPS real após criar o serviço Render.
-  apiBaseUrl: ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : ''
+  apiBaseUrl: "https://fxlumo-delivery-api.onrender.com",
 };
