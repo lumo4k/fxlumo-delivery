@@ -14,8 +14,8 @@
       FXLumoUI.notice('Carregando produtos...');
       const all = await DeliveryAPI.list();
       if (!Array.isArray(all)) throw new Error('A rota /produtos não retornou uma lista.');
-      products = all; render(); FXLumoUI.hideNotice();
-    } catch (err) { FXLumoUI.notice(err.message + ' · Configure a URL na engrenagem ⚙.', 'error'); }
+      products = all; render(); FXLumoUI.hideNotice(); return true;
+    } catch (err) { FXLumoUI.notice(err.message + ' · Tente Atualizar ou configure a URL na engrenagem ⚙.', 'error'); return false; }
   }
   function render() {
     document.getElementById('metric-total').textContent = products.length;
@@ -42,7 +42,7 @@
     if(!Number.isSafeInteger(qty)||qty<=0) return alert('Informe um número inteiro maior que zero.');
     if (busy) return;
     lock(true);
-    try { const fresh = await DeliveryAPI.get(p.id); const next = FXLumoDomain.nextStock(fresh.estoque, qty, sign); await DeliveryAPI.update({...fresh,estoque:next}); await reload();FXLumoUI.notice(`${label==='entrada'?'Entrada':'Baixa'} de ${qty} unidade(s) registrada!`,'success'); }
+    try { const fresh = await DeliveryAPI.get(p.id); const next = FXLumoDomain.nextStock(fresh.estoque, qty, sign); await DeliveryAPI.update({...fresh,estoque:next}); if (await reload()) FXLumoUI.notice(`${label==='entrada'?'Entrada':'Baixa'} de ${qty} unidade(s) registrada!`,'success'); }
     catch(err){ FXLumoUI.notice(`Falha ao atualizar: ${err.message}`,'error'); }
     finally { lock(false); }
   }
@@ -57,7 +57,7 @@
     if(!confirm(`Excluir permanentemente "${p.nome}"?`))return;
     if (busy) return;
     lock(true);
-    try{ await DeliveryAPI.remove(p.id);await reload();FXLumoUI.notice('Produto excluído com sucesso.','success'); }
+    try{ await DeliveryAPI.remove(p.id);if (await reload()) FXLumoUI.notice('Produto excluído com sucesso.','success'); }
     catch(err){ FXLumoUI.notice(`Erro ao excluir: ${err.message}`,'error'); }
     finally { lock(false); }
   }
@@ -71,7 +71,7 @@
       const old=products.find(item=>String(item.id)===String(editingID));
       document.getElementById('form-save').disabled = true;
       if(old)await DeliveryAPI.update({...old,...p});else await DeliveryAPI.create(p);
-      dialog.close();await reload();FXLumoUI.notice(old?'Produto atualizado.':'Produto cadastrado.','success');
+      dialog.close();if (await reload()) FXLumoUI.notice(old?'Produto atualizado.':'Produto cadastrado.','success');
     }catch(err){alert('Não foi possível salvar: '+err.message);}
     finally{lock(false);}
   });
