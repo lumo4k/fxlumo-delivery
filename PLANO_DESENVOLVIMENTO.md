@@ -28,3 +28,7 @@ Não há transações atômicas no json-server. Render efêmero não garante per
 ## Incremento de regras e API
 
 Importação: `ed54eeb`. Correções das etapas 06–21 e 27–28: regras compartilhadas testadas, prioridade HTTPS, JSON inválido, saldo consultado novamente e bloqueio de gravações. Seis testes Node passaram. Teste real com imagem do professor na porta 3100 passou: GET 200 (10 itens), POST 201 com ID string, PUT 200, DELETE 200 e GET 404; OPTIONS 204 com CORS. Evidência: `entrega/evidencias/api-local.json`. Isso testa a API local e funções isoladas; interação visual e refresh de página continuam pendentes. Commit deste incremento identificado pela mensagem `fix: centraliza regras e corrige integracao de estoque e API`.
+
+## Incremento visual verificado
+
+Regras/API: `221bfde`. Identidade azul/grafite, foco global, tabela navegável pelo teclado, modais nomeados, cabeçalho com quebra mobile e prefers-reduced-motion. Playwright/Chromium passou em catálogo e admin a 375, 768, 1366 e 1920px, sem overflow da página (tabela com rolagem interna). Oito screenshots e `navegador.json` em entrega/evidencias. Fluxos reais de cadastro, refresh, edição, entrada, baixa, saldo inválido, exclusão, detalhes/Escape e erro de API passaram. Imagens externas têm falhas individuais e fallback; acervo definitivo continua pendente. Etapas 02–05 TESTADO; visual preserva composição recebida. Etapas 07–21 TESTADO localmente, sem equivaler a produção.

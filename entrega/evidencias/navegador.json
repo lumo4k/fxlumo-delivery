@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-28T01:54:47.558Z",
+  "environment": "Chromium headless, frontend 5500, easypi/json-server 3100",
+  "checks": [
+    {
+      "name": "T02 cards da API",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T03 detalhes e Escape",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T04–T06 busca e filtro combinados",
+      "status": "PASSOU"
+    },
+    {
+      "name": "lista vazia",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 catálogo 375px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 catálogo 768px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 catálogo 1366px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 catálogo 1920px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 admin 375px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 admin 768px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 admin 1366px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T19 admin 1920px sem overflow",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T07/T21 cadastro e refresh",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T08 edição",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T10 entrada",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T11/T13 baixa até zero",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T12 saldo negativo recusado",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T09 exclusão",
+      "status": "PASSOU"
+    },
+    {
+      "name": "T20 erro da API",
+      "status": "PASSOU"
+    },
+    {
+      "name": "sem exceções JavaScript",
+      "status": "PASSOU"
+    }
+  ]
+}
